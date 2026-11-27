@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>DECO Báo giá</title>
+<meta name="description" content="Phần mềm báo giá DECO">
+<meta name="theme-color" content="#2E2E2E">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DECO Báo giá">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+html,body{margin:0;height:100%;background:#2E2E2E;overflow:hidden}
+#app{position:fixed;top:env(safe-area-inset-top);left:0;right:0;bottom:0;width:100%;height:calc(100% - env(safe-area-inset-top));border:0;background:#F6F4F1}
+#sp{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F6F4F1;font:16px -apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#6B645D;transition:opacity .35s}
+#sp img{width:96px;height:96px;border-radius:22px;box-shadow:0 4px 16px rgba(0,0,0,.12)}
+#off{display:none;position:fixed;left:12px;right:12px;bottom:16px;background:#b3261e;color:#fff;border-radius:12px;padding:12px;font:15px -apple-system,Arial,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<iframe id="app" title="DECO Báo giá" allow="clipboard-read; clipboard-write; web-share; camera; fullscreen"></iframe>
+<div id="sp"><img src="icon-192.png" alt=""><div>Đang mở DECO Báo giá…</div></div>
+<div id="off">Không có mạng – kiểm tra Wi-Fi / 4G rồi mở lại.</div>
+<script>
+// Địa chỉ phần mềm (Google Apps Script). Dữ liệu vẫn nằm ở Google Sheet của DECO.
+var APP = 'https://script.google.com/macros/s/AKfycbxEYVvbT65e1Z9kdfPTZCmQnXtg17dfSoBz85x9f1wZehFqaxNDfw1PLDbKHWiLiSJD/exec';
+var f = document.getElementById('app'), sp = document.getElementById('sp');
+f.src = APP + (location.search || '');          // ?bg=27 → mở thẳng báo giá số 27
+f.onload = function () { sp.style.opacity = 0; setTimeout(function () { sp.remove(); }, 400); };
+setTimeout(function () { if (sp.parentNode) f.onload(); }, 12000);
+function net() { document.getElementById('off').style.display = navigator.onLine ? 'none' : 'block'; }
+addEventListener('online', net); addEventListener('offline', net); net();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
